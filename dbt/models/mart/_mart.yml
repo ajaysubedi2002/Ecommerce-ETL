@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Calendar dimension covering every day between the first and last transaction.
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+
+  - name: dim_country
+    columns:
+      - name: country_key
+        data_tests: [unique, not_null]
+      - name: country_name
+        data_tests: [unique, not_null]
+
+  - name: dim_product
+    columns:
+      - name: stock_code
+        data_tests: [unique, not_null]
+      - name: description
+        data_tests: [not_null]
+
+  - name: dim_customer
+    description: One row per (hashed) customer with lifetime metrics. AOV = revenue / distinct invoices.
+    columns:
+      - name: customer_key
+        data_tests: [unique, not_null]
+      - name: total_orders
+        data_tests: [not_null]
+
+  - name: fact_sales
+    description: Grain = one sold invoice line.
+    columns:
+      - name: line_key
+        data_tests: [unique, not_null]
+      - name: date_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_key}
+      - name: customer_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_customer'), field: customer_key}
+      - name: stock_code
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_product'), field: stock_code}
+      - name: country_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_country'), field: country_key}
+
+  - name: fact_returns
+    description: Grain = one cancelled invoice line.
+    columns:
+      - name: line_key
+        data_tests: [unique, not_null]
+      - name: date_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_key}
+      - name: customer_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_customer'), field: customer_key}
+      - name: stock_code
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_product'), field: stock_code}
+      - name: country_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_country'), field: country_key}
