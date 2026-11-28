@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: kpi_summary
+    description: Single-row headline KPIs. Revenue columns are unrounded so they reconcile exactly.
+  - name: monthly_revenue
+    description: Monthly gross / returns / net revenue, orders, customers and new customers.
+    columns:
+      - name: month_start
+        data_tests: [unique, not_null]
+  - name: country_revenue
+    columns:
+      - name: country_name
+        data_tests: [unique, not_null]
+  - name: product_performance
+    columns:
+      - name: stock_code
+        data_tests: [unique, not_null]
+  - name: rfm_segments
+    columns:
+      - name: customer_key
+        data_tests: [unique, not_null]
+      - name: segment
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Champions', 'Loyal Customers', 'New & Promising', 'At Risk', 'Hibernating',
+                         'Needs Attention']
+      - name: r_score
+        data_tests:
+          - accepted_values:
+              arguments: {values: [1, 2, 3, 4, 5], quote: false}
+  - name: rfm_segment_summary
+    columns:
+      - name: segment
+        data_tests: [unique, not_null]
+  - name: cohort_retention
+    data_tests:
+      - unique_combination:
+          arguments: {columns: ['cohort_month', 'month_number']}
