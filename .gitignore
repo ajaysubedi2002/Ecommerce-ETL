@@ -1,0 +1,30 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Secrets: never commit real credentials (.env.example is the template)
+.env
+
+# Data: full dataset stays local; only the small sample is versioned
+data/raw/*
+!data/raw/.gitkeep
+data/powerbi_exports
+
+# dbt artifacts
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
+
+# Logs / OS / editor
+logs/
+*.log
+.DS_Store
+.vscode/
+.idea/
+rem.txt

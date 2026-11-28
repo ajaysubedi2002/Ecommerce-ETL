@@ -1,0 +1,18 @@
+# Runtime (pinned to the versions the pipeline is tested with)
+pandas==3.1.1
+pandera==0.36.0
+psycopg[binary]==3.3.9
+sqlalchemy==2.1.9
+python-dotenv==1.2.4
+
+# Transformations (SQL models + tests)
+dbt-core==1.12.7
+dbt-postgres==1.11.0
+
+# Dashboard
+streamlit==1.67.0
+plotly==7.2.0
+
+# Dev / CI
+pytest==9.2.0
+ruff==0.17.6

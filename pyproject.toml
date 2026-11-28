@@ -1,0 +1,43 @@
+[project]
+name = "ecommerce-pipeline"
+version = "1.0.0"
+description = "Local ELT pipeline for e-commerce transactions: Python + SQL + PostgreSQL + dbt, with data-quality gates and a Streamlit dashboard."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "pandera>=0.24",
+    "psycopg[binary]>=3.2",
+    "sqlalchemy>=2.0",
+    "python-dotenv>=1.0",
+    "dbt-postgres>=1.9",
+    "streamlit>=1.40",
+    "plotly>=5.24",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.8"]
+orchestration = ["prefect>=3.0"]
+
+[project.scripts]
+ecom-pipeline = "ecommerce_pipeline.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "app"]
+markers = ["integration: needs a running PostgreSQL (skipped automatically when unreachable)"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
