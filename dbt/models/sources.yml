@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: staging
+    description: Validated, de-duplicated rows loaded by the Python pipeline. Customer IDs are salted hashes.
+    schema: staging
+    tables:
+      - name: sales
+        description: One row per sold invoice line (positive quantity).
+        columns:
+          - name: line_key
+            data_tests: [unique, not_null]
+          - name: customer_key
+            data_tests: [not_null]
+          - name: line_total
+            data_tests: [not_null]
+      - name: returns
+        description: One row per cancelled invoice line (InvoiceNo 'C...'), quantities stored positive.
+        columns:
+          - name: line_key
+            data_tests: [unique, not_null]
+          - name: customer_key
+            data_tests: [not_null]

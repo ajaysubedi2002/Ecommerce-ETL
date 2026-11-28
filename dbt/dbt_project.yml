@@ -1,0 +1,21 @@
+name: ecommerce_analytics
+version: "1.0.0"
+config-version: 2
+profile: ecommerce_analytics
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+clean-targets: ["target", "logs"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+models:
+  ecommerce_analytics:
+    mart:
+      +schema: mart
+      +materialized: table
+    analytics:
+      +schema: analytics
+      +materialized: table
