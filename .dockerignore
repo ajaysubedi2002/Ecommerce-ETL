@@ -1,0 +1,13 @@
+.venv
+venv
+.git
+.env
+**/__pycache__
+.pytest_cache
+.ruff_cache
+dbt/target
+dbt/logs
+logs
+data/raw/*
+dashboard/*.pbix
+docs
