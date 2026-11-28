@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: ecommerce_analytics
+          POSTGRES_USER: etl_owner
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U etl_owner -d ecommerce_analytics"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DB_HOST: localhost
+      DB_PORT: "5432"
+      DB_NAME: ecommerce_analytics
+      DB_USER: etl_owner
+      DB_PASSWORD: ci-only-password
+      ANALYST_USER: analyst
+      ANALYST_PASSWORD: ci-only-analyst
+      PII_SALT: ci-only-salt
+      SOURCE_FILE: data/sample/online_retail_sample.csv
+      PYTHONPATH: src:app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt -e .
+      - name: Lint
+        run: ruff check src app tests
+      - name: Unit + integration tests
+        run: pytest -v
+      - name: Pipeline smoke run on the sample file (extract -> validate -> load -> dbt build -> reconcile)
+        run: python -m ecommerce_pipeline run --triggered-by ci && python -m ecommerce_pipeline status
