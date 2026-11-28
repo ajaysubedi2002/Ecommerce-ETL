@@ -110,15 +110,6 @@ run 4 SUCCESS in 18.9s
 | Average order value | **£474.80** |
 | Repeat-purchase rate | 65.3% |
 
-### Fixes compared with v1
-- **AOV was wrong.** v1 divided revenue by line items (£22.45). It now uses distinct invoices (£474.80), and a dbt test guards it.
-- **Products were silently dropped.** v1 kept only numeric stock codes, losing 874 products (`85123A` …) worth about £744K.
-- **Cleaning was manual.** It ran in a notebook, so results couldn't be reproduced. It is now a tested pipeline step.
-- **Order times were lost** (truncated to dates). Timestamps are now kept, which enables the weekday × hour analysis.
-- **Loads were slow and could be left partial.** Row-by-row inserts with per-batch commits are replaced by `COPY` plus one transaction (~20 s total).
-- **The ETL container restarted in a loop.** It is now a one-off job, and the dashboard starts only after it succeeds.
-- **Passwords were committed** and the database used `trust` auth. Both are gone.
-
 ## Project structure
 
 ```
